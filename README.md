@@ -1,16 +1,131 @@
-# React + Vite
+🌍 Earthquake Visualizer 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🔹 Goal
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+<img width="1920" height="1080" alt="Screenshot (128)" src="https://github.com/user-attachments/assets/8dd1edb5-a571-40a3-99e0-a0ca2951f575" />
 
-## React Compiler
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Build a real-time earthquake visualizer that:
+
+Fetches USGS Earthquake Data API (GeoJSON)
+→ Example: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
+
+Displays earthquakes on an interactive map (Leaflet.js).
+
+Shows markers sized by magnitude + popup with details (place, time, depth).
+
+Includes a side panel with earthquake list (search + filter by magnitude).
+
+Adds LLM integration:
+
+“Summarize earthquakes in last 24h” → ChatGPT generates a human-readable summary.
+
+“Risk analysis” → short LLM explanation based on magnitude distribution.
+
+Must be polished with Tailwind v3.4 + responsive UI.
+
+🔹 Tech Stack
+```
+React (Vite) — fast dev setup.
+
+TailwindCSS v3.4 — clean styling, responsive.
+
+Leaflet.js + React-Leaflet — map rendering.
+
+LLM integration:
+
+Option 1: OpenAI API (if you have a key).
+
+Option 2: UI mock + shared ChatGPT work link (if no key).
+
+Deployment: CodeSandbox / Vercel.
+```
+
+🔹 Features (Milestones)
+```
+
+Core Map UI
+
+Render map with Leaflet.
+
+Fetch earthquake data (past 24h).
+
+Add markers (color by depth, size by magnitude).
+
+Details & Interactions
+
+Popup on marker: location, time, magnitude, depth.
+
+Side panel list (sortable & searchable).
+
+LLM Features (required)
+
+Button: “Summarize Data” → LLM generates quick summary of past 24h events.
+
+Button: “Risk Insights” → LLM gives context (“Most quakes are low magnitude, minimal risk”).
+
+Polish & UX
+
+
+
+Tailwind-styled controls (floating filter card, button styles).
+
+Loading + error states.
+
+Mobile responsive (map full width, side panel collapses).
+
+Submission Package
+
+Deployed app link.
+```
+
+🔹 File/Folder Structure
+earthquake-visualizer/
+ ┣ src/
+ ┃ ┣ api/ask.js  # add open ai
+ ┃ ┣ components/
+ ┃ ┃ ┣ MapView.jsx      # main map
+ ┃ ┃ ┣ EarthquakeList.jsx # side panel
+ ┃ ┃ ┣ Filters.jsx       # filter controls
+ ┃ ┃ ┗ LLMPanel.jsx      # summary + insights
+ ┃ ┣ hooks/
+ ┃ ┃ ┗ useEarthquakes.js # custom fetch hook
+ ┃ ┣ App.jsx
+ ┃ ┗ main.jsx
+ ┣ public/
+ ┃ ┗ index.html
+ ┣ package.json
+ ┣ tailwind.config.js
+ ┗ README.md
+
+
+Summarize the earthquake data for the last 24 hours:
+- Number of earthquakes
+- Average magnitude
+- Largest event
+- General risk message (short, human-friendly)
+
+
+Risk insights:
+
+Given this list of magnitudes: [..], explain briefly what it means for local populations. Keep it under 3 sentences, simple language.
+
+🔹 Extra Points
+
+Show magnitude clusters (circle size increases with mag).
+
+Add legend (color = depth, size = magnitude).
+
+Make filters interactive (slider updates map in real time).
+.
+
+✅ This plan is fully aligned with:
+
+High-impact impression (map + live data visualization).
+
+MNC-level polish with Tailwind styling.
+
+Author -> Ayush Upadhyay
