@@ -1,98 +1,79 @@
-🌍 Earthquake Visualizer 
+# 🌍 Earthquake Visualizer
 
-🔹 Goal
+## 🔹 Goal
 
+![Screenshot](https://github.com/user-attachments/assets/8dd1edb5-a571-40a3-99e0-a0ca2951f575)
 
-<img width="1920" height="1080" alt="Screenshot (128)" src="https://github.com/user-attachments/assets/8dd1edb5-a571-40a3-99e0-a0ca2951f575" />
+Build a **real-time earthquake visualizer** that:
 
+- Fetches **USGS Earthquake Data API** (GeoJSON)  
+  Example: [USGS Feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson)
+- Displays earthquakes on an **interactive map** (Leaflet.js)
+- Shows **markers sized by magnitude** with popups containing **place, time, depth**
+- Includes a **side panel** with earthquake list (search + filter by magnitude)
+- Adds **LLM integration**:
+  - “Summarize earthquakes in last 24h” → ChatGPT generates a human-readable summary
+  - “Risk analysis” → short LLM explanation based on magnitude distribution
+- Polished with **Tailwind v3.4** and fully **responsive UI**
 
+---
 
+## 🔹 Tech Stack
 
-Build a real-time earthquake visualizer that:
-
-Fetches USGS Earthquake Data API (GeoJSON)
-→ Example: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
-
-Displays earthquakes on an interactive map (Leaflet.js).
-
-Shows markers sized by magnitude + popup with details (place, time, depth).
-
-Includes a side panel with earthquake list (search + filter by magnitude).
-
-Adds LLM integration:
-
-“Summarize earthquakes in last 24h” → ChatGPT generates a human-readable summary.
-
-“Risk analysis” → short LLM explanation based on magnitude distribution.
-
-Must be polished with Tailwind v3.4 + responsive UI.
-
-🔹 Tech Stack
 ```
-React (Vite) — fast dev setup.
-
-TailwindCSS v3.4 — clean styling, responsive.
-
-Leaflet.js + React-Leaflet — map rendering.
-
+React (Vite)               — fast dev setup
+TailwindCSS v3.4           — clean styling, responsive
+Leaflet.js + React-Leaflet — interactive map rendering
 LLM integration:
-
-Option 1: OpenAI API (if you have a key).
-
-Option 2: UI mock + shared ChatGPT work link (if no key).
-
-Deployment: CodeSandbox / Vercel.
-```
-
+  Option 1: OpenAI API (requires key)
+  Option 2: UI mock + shared ChatGPT link (if no key)
+Deployment: CodeSandbox / Vercel
 🔹 Features (Milestones)
-```
-
 Core Map UI
 
-Render map with Leaflet.
+Render map with Leaflet
 
-Fetch earthquake data (past 24h).
+Fetch earthquake data (past 24h)
 
-Add markers (color by depth, size by magnitude).
+Add markers (color by depth, size by magnitude)
+```
 
 Details & Interactions
 
-Popup on marker: location, time, magnitude, depth.
+Popup on marker: location, time, magnitude, depth
 
-Side panel list (sortable & searchable).
+Side panel list (sortable & searchable)
 
-LLM Features (required)
+LLM Features
 
-Button: “Summarize Data” → LLM generates quick summary of past 24h events.
+Button: “Summarize Data” → generates quick summary of past 24h events
 
-Button: “Risk Insights” → LLM gives context (“Most quakes are low magnitude, minimal risk”).
+Button: “Risk Insights” → explains local earthquake risk
 
 Polish & UX
 
+Tailwind-styled controls (floating filter card, button styles)
 
+Loading + error states
 
-Tailwind-styled controls (floating filter card, button styles).
-
-Loading + error states.
-
-Mobile responsive (map full width, side panel collapses).
+Mobile responsive (map full width, side panel collapses)
 
 Submission Package
 
-Deployed app link.
-```
+Deployed app link
 
 🔹 File/Folder Structure
+```
 earthquake-visualizer/
  ┣ src/
- ┃ ┣ api/ask.js  # add open ai
+ ┃ ┣ api/ask.js             # OpenAI API integration
  ┃ ┣ components/
- ┃ ┃ ┣ MapView.jsx      # main map
- ┃ ┃ ┣ EarthquakeList.jsx # side panel
- ┃ ┃ ┣ Filters.jsx       # filter controls
- ┃ ┃ ┗ LLMPanel.jsx      # summary + insights
+ ┃ ┃ ┣ MapView.jsx          # Main map component
+ ┃ ┃ ┣ EarthquakeList.jsx   # Side panel with list
+ ┃ ┃ ┣ Filters.jsx          # Filter controls
+ ┃ ┃ ┗ LLMPanel.jsx         # Summary + insights panel
  ┃ ┣ hooks/
- ┃ ┃ ┗ useEarthquakes.js # custom fetch hook
+ ┃ ┃ ┗ useEarthquakes.js    # Custom fetch hook
  ┃ ┣ App.jsx
  ┃ ┗ main.jsx
  ┣ public/
@@ -100,32 +81,41 @@ earthquake-visualizer/
  ┣ package.json
  ┣ tailwind.config.js
  ┗ README.md
+ ```
+🔹 Earthquake Data Summary (Last 24h)
+Number of earthquakes: dynamic from API
 
+Average magnitude: calculated from data
 
-Summarize the earthquake data for the last 24 hours:
-- Number of earthquakes
-- Average magnitude
-- Largest event
-- General risk message (short, human-friendly)
+Largest event: largest magnitude + location
 
+General risk message: Short, human-friendly summary
 
-Risk insights:
+🔹 Risk Insights
+Given the list of magnitudes: [ ... ]
 
-Given this list of magnitudes: [..], explain briefly what it means for local populations. Keep it under 3 sentences, simple language.
+Explain briefly what it means for local populations
 
-🔹 Extra Points
+Keep under 3 sentences, simple language
 
-Show magnitude clusters (circle size increases with mag).
+🔹 Extra Points / Enhancements
+Show magnitude clusters (circle size increases with magnitude)
 
-Add legend (color = depth, size = magnitude).
+Add legend (color = depth, size = magnitude)
 
-Make filters interactive (slider updates map in real time).
-.
+Make filters interactive (slider updates map in real-time)
 
-✅ This plan is fully aligned with:
+✅ Highlights
+High-impact live data visualization
 
-High-impact impression (map + live data visualization).
+MNC-level polish with Tailwind styling
 
-MNC-level polish with Tailwind styling.
+Author: Ayush Upadhyay
 
-Author -> Ayush Upadhyay
+yaml
+```
+
+If you want, I can also **add a “Live Demo” badge and OpenAI integration note** to make it look fully professional in the GitHub repo.  
+
+Do you want me to do that next?
+```
